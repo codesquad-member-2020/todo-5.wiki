@@ -51,7 +51,7 @@ Authorization: none
 * 특정 번호의 카테고리가 보유하고 있는 태스크를 가져옵니다. 요청 시에는 ```num``` 인자에 카테고리 번호를 명시해야 합니다.
 
 ```
-GET /api/category/```num```/all HTTP/1.1
+GET /api/category/num/all HTTP/1.1
 Host: 13.209.180.92:8080
 Authorization: none
 ```
