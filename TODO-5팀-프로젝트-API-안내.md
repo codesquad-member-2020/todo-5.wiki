@@ -250,3 +250,44 @@ Authorization: none
   "data": null
 }
 ```
+
+## 사용자 활동정보 보기
+```
+GET /api/member/{num}/activity HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+* 특정 유저의 활동정보를 보여줍니다. 요청 시에는 ```num``` 인자에 유저 번호를 명시해야 합니다.
+* 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호(```categoryFrom```, ```categoryTo```)의 정보가 ```null```로 취급됩니다.
+* 다음의 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": [
+    {
+      "userName": "sigrid",
+      "actionName": "ADD",
+      "categoryFrom": null,
+      "categoryTo": null,
+      "createdTime": "2020-04-05 12:30:32",
+      "taskTitle": "github 공부하기"
+    },
+    {
+      "userName": "sigrid",
+      "actionName": "REMOVE",
+      "categoryFrom": null,
+      "categoryTo": null,
+      "createdTime": "2020-04-06 12:30:32",
+      "taskTitle": "java 공부하기"
+    },
+    {
+      "userName": "sigrid",
+      "actionName": "MOVE",
+      "categoryFrom": 2,
+      "categoryTo": 3,
+      "createdTime": "2020-04-07 12:30:32",
+      "taskTitle": "swift 공부하기"
+    }
+  ]
+}
+```
