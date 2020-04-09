@@ -134,3 +134,42 @@ Authorization: none
   }
 }
 ```
+
+## 태스크 하나 수정하기
+```
+GET /api/task/{num}/edit HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+* 특정 태스크 번호의 태스크를 수정합니다. 요청 시에는 ```num``` 인자에 카테고리 번호를 명시해야 합니다.
+* 테스트 API에서는 실제 CRUD가 일어나지는 않고, 대신 요청이 정상적으로 이루어졌다는 메시지가 반환됩니다.
+#### 다음의 요청이 필요합니다. ```content``` 리스트 내부에 ```modifiedTitle```과 ```modifiedContent``` 를 통해 수정된 내용을 JSON 요청에 명시해주어야 합니다. 프론트 단에서 수정된 제목 또는 수정된 내용이 있는 경우에만 넣어서 보내주시면 되며, 없는 경우 null 값으로 발송해주세요.
+{
+	"content": [
+		"modifiedTitle": "수정된 제목입니다.",
+		"modifiedContent": "수정된 내용입니다."
+	]
+}
+* 다음의 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": null
+}
+```
+
+## 태스크 하나 삭제하기
+```
+GET /api/task/{num}/delete HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+* 특정 태스크 번호의 태스크를 삭제합니다. 요청 시에는 ```num``` 인자에 카테고리 번호를 명시해야 합니다.
+* 테스트 API에서는 실제 CRUD가 일어나지는 않고, 대신 요청이 정상적으로 이루어졌다는 메시지가 반환됩니다.
+* 다음의 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": null
+}
+```
