@@ -3,7 +3,7 @@
 * TODO 5팀 프로젝트 API를 안내하는 문서입니다.
 * API의 메인 링크는 다음과 같습니다. 8080 포트를 꼭 붙여주세요. ec2-13-209-180-92.ap-northeast-2.compute.amazonaws.com:8080
 * API의 상태를 업데이트 하는 자동화 문서의 링크는 다음과 같습니다. ec2-13-209-180-92.ap-northeast-2.compute.amazonaws.com:8080/swagger-ui.html
-* API의 IP주소는 다음과 같습니다. 13.209.180.92:8080
+* API의 IP주소는 다음과 같습니다. http://13.209.180.92:8080/
 
 ## API 문서 안내
 * 이번 API에서 제공되는 기능은 다음과 같습니다. 현재 인터페이스(테스트)가 배포 중이며, 가짜 데이터가 넘어옵니다.
@@ -16,4 +16,74 @@
 	- [x] 현재 존재하는 태스크 중 태스크 인덱스 선택하여 해당 태스크 정보 수정 (요청 시 ```valid = true``` 반환)
 	- [x] 현재 존재하는 태스크 중 태스크 인덱스 선택하여 해당 태스크 정보 삭제 (요청 시 ```valid = true``` 반환)
 	- [x] 현재 존재하는 태스크 중 테스크 인덱스 하나 추가
-	
+
+## 카테고리 관련 기능
+### 현재 존재하는 카테고리 정보 가져오기
+```
+GET /api/category/all HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+* 다음과 같은 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "todo"
+    },
+    {
+      "id": 2,
+      "name": "doing"
+    },
+    {
+      "id": 3,
+      "name": "done"
+    }
+  ]
+}
+```
+
+
+### 카테고리 인덱스 별로 보유하고 있는 태스크 가져오기
+* 특정 번호의 카테고리가 보유하고 있는 태스크를 가져옵니다. 요청 시에는 ```num``` 인자에 카테고리 번호를 명시해야 합니다.
+
+```
+GET /api/category/```num```/all HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+* 다음과 같은 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": [
+    {
+      "title": "github 공부하기",
+      "content": "호눅스 짱짱맨이에요.",
+      "userName": "crongro",
+      "priority": "1",
+      "id": "1"
+    },
+    {
+      "title": "swift 공부하기",
+      "content": "JK 짱짱맨이에요.",
+      "userName": "crongro",
+      "priority": "2",
+      "id": "2"
+    },
+    {
+      "title": "java 공부하기",
+      "content": "pobi 짱짱맨이에요.",
+      "userName": "crongro",
+      "priority": "3",
+      "id": "3"
+    }
+  ],
+  "categoryName": "todo",
+  "categoryId": "1"
+}
+```
