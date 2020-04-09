@@ -116,3 +116,21 @@ Authorization: none
   "data": null
 }
 ```
+
+## 태스크 하나의 정보 보기
+
+* 특정 카테고리 번호의 카테고리의 정보를 확인합니다. 요청 시에는 ```num``` 인자에 카테고리 번호를 명시해야 합니다.
+* 다음의 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": {
+    "id": 1,
+    "title": "github 공부하기",
+    "content": "호눅스 짱짱맨이에요.",
+    "userName": "crongro",
+    "priority": 1,
+    "deleted": false // 지워지지 않았음을 보여줍니다. false일 경우 미삭제, true일 경우 삭제입니다.
+  }
+}
+```
