@@ -132,26 +132,26 @@ Authorization: none
       "title": "github 공부하기",
       "content": "호눅스 짱짱맨이에요.",
       "userName": "crongro",
-      "priority": "1",
-      "id": "1"
+      "priority": 1,
+      "id": 1
     },
     {
       "title": "swift 공부하기",
       "content": "JK 짱짱맨이에요.",
       "userName": "crongro",
-      "priority": "2",
-      "id": "2"
+      "priority": 2,
+      "id": 2
     },
     {
       "title": "java 공부하기",
       "content": "pobi 짱짱맨이에요.",
       "userName": "crongro",
-      "priority": "3",
-      "id": "3"
+      "priority": 3,
+      "id": 3
     }
   ],
   "categoryName": "todo",
-  "categoryId": "1"
+  "categoryId": 1
 }
 ```
 ## 카테고리 하나 추가하기
@@ -188,6 +188,11 @@ Authorization: none
 
 ## 태스크 하나의 정보 보기
 
+```
+GET /api/task/{num}/show HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
 * 특정 카테고리 번호의 카테고리의 정보를 확인합니다. 요청 시에는 ```num``` 인자에 카테고리 번호를 명시해야 합니다.
 * 다음의 응답이 예상됩니다.
 ```
