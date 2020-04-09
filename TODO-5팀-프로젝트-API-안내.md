@@ -258,6 +258,11 @@ Host: 13.209.180.92:8080
 Authorization: none
 ```
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 ```num``` 인자에 유저 번호를 명시해야 합니다.
+* activity는 다음의 아이템이 있습니다.
+	- ADD 추가
+	- REMOVE 삭제
+	- MOVE 이동
+	- UPDATE 수정
 * 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호(```categoryFrom```, ```categoryTo```)의 정보가 ```null```로 취급됩니다.
 * 다음의 응답이 예상됩니다.
 ```
