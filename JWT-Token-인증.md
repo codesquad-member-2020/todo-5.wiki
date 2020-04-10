@@ -75,8 +75,8 @@
 ```json
 [Example]
 {
-	"name": codesquad,
-  "password": codesqaud,
+  "name": codesquad,
+  "team": codesqaud,
   "group": todo5
 }
 ```
