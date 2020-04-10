@@ -148,10 +148,10 @@ Authorization: none
       "userName": "crongro",
       "priority": 3,
       "id": 3
-    }
+    },
+	"categoryName": "todo",
+  	"categoryId": 1
   ],
-  "categoryName": "todo",
-  "categoryId": 1
 }
 ```
 ## 카테고리 하나 추가하기
