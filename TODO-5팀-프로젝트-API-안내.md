@@ -216,6 +216,7 @@ Authorization: none
   "title": "테스트 제목",
   "content": "테스트 내용",
   "userName": "crongro",
+  "priority": 2,
   "categoryNum": 3
 }
 ```
