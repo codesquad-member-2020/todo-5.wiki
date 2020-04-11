@@ -36,6 +36,7 @@ Authorization: none
 					"content": "호눅스 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 1,
+					"deleted": false,
 					"id": 1
 				},
 				{
@@ -43,6 +44,7 @@ Authorization: none
 					"content": "JK 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 2,
+					"deleted": false,
 					"id": 2
 				},
 				{
@@ -50,6 +52,7 @@ Authorization: none
 					"content": "pobi 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 3,
+					"deleted": false,
 					"id": 3
 				}
 			]
@@ -62,6 +65,7 @@ Authorization: none
 					"content": "호눅스 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 1,
+					"deleted": false,
 					"id": 1
 				},
 				{
@@ -69,6 +73,7 @@ Authorization: none
 					"content": "JK 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 2,
+					"deleted": false,
 					"id": 2
 				},
 				{
@@ -76,6 +81,7 @@ Authorization: none
 					"content": "pobi 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 3,
+					"deleted": false,
 					"id": 3
 				}
 			]
@@ -88,6 +94,7 @@ Authorization: none
 					"content": "호눅스 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 1,
+					"deleted": false,
 					"id": 1
 				},
 				{
@@ -95,6 +102,7 @@ Authorization: none
 					"content": "JK 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 2,
+					"deleted": false,
 					"id": 2
 				},
 				{
@@ -102,6 +110,7 @@ Authorization: none
 					"content": "pobi 짱짱맨이에요.",
 					"userName": "crongro",
 					"priority": 3,
+					"deleted": false,
 					"id": 3
 				}
 			]
