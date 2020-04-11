@@ -204,6 +204,29 @@ Authorization: none
 }
 ```
 
+## 태스크 하나 추가하기
+```
+POST /api/task/add HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+* 다음의 POST 요청을 보내주세요.
+```
+{
+  "title": "테스트 제목",
+  "content": "테스트 내용",
+  "categoryNum": 3
+}
+```
+
+* 다음의 응답이 예상됩니다.
+```
+{
+  "status": true,
+  "data": null
+}
+```
+
 ## 태스크 하나 수정하기
 ```
 GET /api/task/{num}/edit HTTP/1.1
