@@ -1,4 +1,5 @@
 # 이 문서는 이제 DEPRECATED가 되었습니다.
+* 아래의 문서 링크를 확인해주세요. https://github.com/codesquad-member-2020/todo-5/wiki/TODO-5%ED%8C%80-API-%EC%95%88%EB%82%B4%EC%84%9C
 ## 현재 테스트 API 상태입니다.
 ## 문서의 목적
 * TODO 5팀 프로젝트 API를 안내하는 문서입니다.
