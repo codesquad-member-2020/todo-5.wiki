@@ -23,8 +23,8 @@
 
 ## 각 요청에 대한 응답 기본 형식
 
-- 각 요청에 대한 응답에 대한 기본 형식 예시 입니다.
-- 각 기능의 자세한 응답 형식은 아래 세부 항목에서 확인할 수 있습니다.
+- 각 요청의 응답에 대한 기본 형식 예시 입니다.
+- 기능에 대한 자세한 응답 형식은 각 세부 항목에서 확인할 수 있습니다.
 
 ### SUCCESS
 
@@ -330,7 +330,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
   "id": 1,		// 요청이 성공 된 Task의 id값이 반환 됩니다.
   "status": true,
@@ -358,7 +358,7 @@ Authorization: none
 
 ### REQUEST BODY
 
-```json
+```
 {
 	"modifiedTitle": "Modified",	// 수정 요청 할 Task의 title, 값이 존재하지 않을 경우 null
 	"modifiedContent": "Modified."	// 수정 요청 할 Task의 content, 값이 존재하지 않을 경우 null
@@ -476,8 +476,6 @@ Authorization: none
 
 ## 사용자 활동정보 보기 (In progress)
 
-### HTTP REQUEST
-
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
 * activity는 다음의 아이템이 있습니다.
   - ADD 추가
@@ -486,6 +484,7 @@ Authorization: none
   - UPDATE 수정
 * 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo' 의 정보가 ```null```로 취급됩니다.
 
+### HTTP REQUEST
 ```http
 GET /api/member/{userId}/activity HTTP/1.1
 Host: 13.209.180.92:8080
