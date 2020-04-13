@@ -40,7 +40,7 @@
 
 ### FAILED
 
-```json
+```
 {
     "status": false,			// 실패: false
     "data": "RESOURCE NOT FOUND !!"	// 에러 메시지 반환
