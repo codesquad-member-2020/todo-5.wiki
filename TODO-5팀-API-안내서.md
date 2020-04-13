@@ -126,7 +126,7 @@ Authorization: none
 
 ### 특이사항 (미해결점)
 
-- 모든 category를 출력할 때 각 category가 보유하고 있는 task 중, deleted 값이 false인 값들만 리턴을 하려고 했습니다. 그러나 해당 기능의 복잡성 때문에 현재는 미구현 상태로 deleted 키를 함께 반환
+- 모든 category를 출력할 때 각 category가 보유하고 있는 task 중, deleted 값이 false인 값들만 리턴을 하려고 했으나, 해당 기능의 복잡성으로 인해 미구현 상태 입니다. 따라서 현재는 isDeleted의 값에 상관 없이 모든 task를 함께 리턴 합니다. 추후 수정하여 반영 예정 입니다.
 
 
 
