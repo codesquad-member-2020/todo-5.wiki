@@ -69,7 +69,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
     "status": true,
     "data": [
