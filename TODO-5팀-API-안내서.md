@@ -30,9 +30,9 @@
 
 ```json
 {		
-  	"id": 1,	// CRUD 요청이 성공할 경우 해당 Task 또는 Category의 id 값을 반환
-    "status": true,	// 성공: true, 실패: false
-    "data": null	// 데이터 (없을 경우 null)
+  	"id": 1,	 CRUD 요청이 성공할 경우 해당 Task 또는 Category의 id 값을 반환
+    "status": true,	 성공: true, 실패: false
+    "data": null	 데이터 (없을 경우 null)
 }
 ```
 
