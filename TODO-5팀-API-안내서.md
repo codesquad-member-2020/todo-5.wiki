@@ -83,8 +83,8 @@ Authorization: none
                     "content": "test",
                     "priority": 1,
                     "author": "ragdoll",
-                    "categoryTo": 0,
-                    "deleted": true
+                    "categoryTo": 0,       // Default 값: 0 입니다. (null = 0, 다음 배포시 해당 키는 삭제 예정)
+                    "deleted": true        // Task에 대한 삭제 여부 입니다.
                 }
             ],
             "deleted": false
