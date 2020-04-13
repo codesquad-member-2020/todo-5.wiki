@@ -1,4 +1,4 @@
-## 현재 테스트 API 상태입니다.
+## 현재 실제 작동하는 테스트 배포 API 입니다.
 
 ## 문서의 목적
 
@@ -30,9 +30,9 @@
 
 ```json
 {		
-  	"id": 1,								// CRUD 요청이 성공할 경우 해당 Task 또는 Category의 id 값을 반환
-    "status": true,					// 성공: true, 실패: false
-    "data": null						// 데이터 (없을 경우 null)
+  	"id": 1,	// CRUD 요청이 성공할 경우 해당 Task 또는 Category의 id 값을 반환
+    "status": true,	// 성공: true, 실패: false
+    "data": null	// 데이터 (없을 경우 null)
 }
 ```
 
@@ -42,8 +42,8 @@
 
 ```json
 {
-    "status": false,												// 실패: false
-    "data": "RESOURCE NOT FOUND !!"					// 에러 메시지 반환
+    "status": false,			// 실패: false
+    "data": "RESOURCE NOT FOUND !!"	// 에러 메시지 반환
 }
 ```
 
@@ -248,7 +248,7 @@ Authorization: none
 
 ```json
 {
-	"id": 1,							// 요청 성공시 변경 된 Category의 id값이 반환 됩니다.
+  "id": 1,	// 요청 성공시 변경 된 Category의 id값이 반환 됩니다.
   "status": true,
   "data": null
 }
@@ -332,7 +332,7 @@ Authorization: none
 
 ```json
 {
-  "id": 1,							// 요청이 성공 된 Task의 id값이 반환 됩니다.
+  "id": 1,		// 요청이 성공 된 Task의 id값이 반환 됩니다.
   "status": true,
   "data": null
 }
@@ -360,8 +360,8 @@ Authorization: none
 
 ```json
 {
-	"modifiedTitle": "Modified",					// 수정 요청 할 Task의 title, 값이 존재하지 않을 경우 null
-	"modifiedContent": "Modified."				// 수정 요청 할 Task의 content, 값이 존재하지 않을 경우 null
+	"modifiedTitle": "Modified",	// 수정 요청 할 Task의 title, 값이 존재하지 않을 경우 null
+	"modifiedContent": "Modified."	// 수정 요청 할 Task의 content, 값이 존재하지 않을 경우 null
 }
 ```
 
@@ -375,7 +375,7 @@ Authorization: none
 
 ```json
 {
-  "id": 1,							// 요청 성공시 변경 된 Task의 id값이 반환 됩니다.
+  "id": 1,		// 요청 성공시 변경 된 Task의 id값이 반환 됩니다.
   "status": true,
   "data": null
 }
@@ -407,7 +407,7 @@ Authorization: none
 
 ```json
 {
-  "id": 1,							// 요청이 성공 된 Task의 id값이 반환 됩니다.
+  "id": 1,		// 요청이 성공 된 Task의 id값이 반환 됩니다.
   "status": true,
   "data": null
 }
@@ -444,8 +444,8 @@ Authorization: none
 
 ```json
 {
-	"priority": 1,			// 이동 할 category에서의 priority 값
-	"categoryTo": 3			// 이동 할 category 번호
+	"priority": 1,		// 이동 할 category에서의 priority 값
+	"categoryTo": 3		// 이동 할 category 번호
 }
 ```
 
