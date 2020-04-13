@@ -99,8 +99,8 @@ Authorization: none
                     "content": "테스트 내용",
                     "priority": 1,
                     "author": "jypthemiracle",
-                    "categoryTo": 0,
-                    "deleted": true
+                    "categoryTo": 0,     // Default 값: 0 입니다. (null = 0, 다음 배포시 해당 키는 삭제 예정)
+                    "deleted": true      // Task에 대한 삭제 여부 입니다.
                 },
                 {
                     "id": 3,
@@ -109,10 +109,10 @@ Authorization: none
                     "priority": 2,
                     "author": "jypthemiracle",
                     "categoryTo": 0,
-                    "deleted": false
+                    "deleted": false     // Task에 대한 삭제 여부 입니다.
                 }
             ],
-            "deleted": false
+            "deleted": false             // Category에 대한 삭제 여부 입니다.
         },
         {
             "id": 3,
@@ -152,7 +152,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
     "status": true,
     "data": {
@@ -203,7 +203,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
     "status": true,
     "data": {
@@ -236,7 +236,7 @@ Authorization: none
 
 ### REQUEST BODY
 
-```json
+```
 {
 	"isDeleted": true
 }
@@ -246,7 +246,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
   "id": 1,	// 요청 성공시 변경 된 Category의 id값이 반환 됩니다.
   "status": true,
@@ -283,7 +283,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
     "status": true,
     "data": {
@@ -315,7 +315,7 @@ Authorization: none
 
 ### REQUEST BODY
 
-```json
+```
 {
     "status": true,
     "data": 3
@@ -373,7 +373,7 @@ Authorization: none
 
 ### RESPONSE BODY	
 
-```json
+```
 {
   "id": 1,		// 요청 성공시 변경 된 Task의 id값이 반환 됩니다.
   "status": true,
@@ -405,7 +405,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
   "id": 1,		// 요청이 성공 된 Task의 id값이 반환 됩니다.
   "status": true,
@@ -418,7 +418,7 @@ Authorization: none
 - REQUEST BODY가 존재하지 않음.
 - 카테고리 삭제 요청과 같이 요청 형식을 다음과 같은 형식으로 통일하는 수정이 요구 됨
 
-```json
+```
 {
 	"isDeleted": true
 }
@@ -442,7 +442,7 @@ Authorization: none
 
 ### REQUEST BODY
 
-```json
+```
 {
 	"priority": 1,		// 이동 할 category에서의 priority 값
 	"categoryTo": 3		// 이동 할 category 번호
@@ -453,7 +453,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
     "status": true,
     "data": {
@@ -496,7 +496,7 @@ Authorization: none
 
 ### RESPONSE BODY
 
-```json
+```
 {
   "status": true,
   "data": [
