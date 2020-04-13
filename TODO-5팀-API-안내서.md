@@ -1,0 +1,529 @@
+## 현재 테스트 API 상태입니다.
+
+## 문서의 목적
+
+* TODO 5팀 프로젝트 API를 안내하는 문서입니다.
+* API의 메인 링크는 다음과 같습니다. 8080 포트를 꼭 붙여주세요. ec2-13-209-180-92.ap-northeast-2.compute.amazonaws.com:8080
+* API의 상태를 업데이트 하는 자동화 문서의 링크는 다음과 같습니다. ec2-13-209-180-92.ap-northeast-2.compute.amazonaws.com:8080/swagger-ui.html
+* API의 IP주소는 다음과 같습니다. http://13.209.180.92:8080/
+
+
+
+## API 문서 안내
+
+### 기능 목록
+
+- [x] TASK CRUD
+- [x] TASK MOVE
+- [x] CATEGORY CRUD
+- [ ] CREATE ACTIVITY
+- [ ] READ ACTIVITY
+
+
+
+## 각 요청에 대한 응답 기본 형식
+
+- 각 요청에 대한 응답에 대한 기본 형식 예시 입니다.
+- 각 기능의 자세한 응답 형식은 아래 세부 항목에서 확인할 수 있습니다.
+
+### SUCCESS
+
+```json
+{		
+  	"id": 1,								// CRUD 요청이 성공할 경우 해당 Task 또는 Category의 id 값을 반환
+    "status": true,					// 성공: true, 실패: false
+    "data": null						// 데이터 (없을 경우 null)
+}
+```
+
+
+
+### FAILED
+
+```json
+{
+    "status": false,												// 실패: false
+    "data": "RESOURCE NOT FOUND !!"					// 에러 메시지 반환
+}
+```
+
+
+
+## 현재 존재하는 카테고리 정보 및 그에 따른 태스크 전체 가져오기
+
+### HTTP REQUEST
+
+```http
+GET /api/category/all HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+- NONE
+
+  
+
+### RESPONSE BODY
+
+```json
+{
+    "status": true,
+    "data": [
+        {
+            "id": 1,
+            "name": "todo",
+            "task": [
+                {
+                    "id": 1,
+                    "title": "test",
+                    "content": "test",
+                    "priority": 1,
+                    "author": "ragdoll",
+                    "categoryTo": 0,
+                    "deleted": true
+                }
+            ],
+            "deleted": false
+        },
+        {
+            "id": 2,
+            "name": "새로운 카테고리 2",
+            "task": [
+                {
+                    "id": 2,
+                    "title": "테스트 제목",
+                    "content": "테스트 내용",
+                    "priority": 1,
+                    "author": "jypthemiracle",
+                    "categoryTo": 0,
+                    "deleted": true
+                },
+                {
+                    "id": 3,
+                    "title": "테스트 제목",
+                    "content": "테스트 내용",
+                    "priority": 2,
+                    "author": "jypthemiracle",
+                    "categoryTo": 0,
+                    "deleted": false
+                }
+            ],
+            "deleted": false
+        },
+        {
+            "id": 3,
+            "name": "새로운 카테고리 2",
+            "task": [],
+            "deleted": false
+        }
+    ]
+}
+```
+
+### 특이사항 (미해결점)
+
+- 모든 category를 출력할 때 각 category가 보유하고 있는 task 중, deleted 값이 false인 값들만 리턴을 하려고 했습니다. 그러나 해당 기능의 복잡성 때문에 현재는 미구현 상태로 deleted 키를 함께 반환
+
+
+
+## 카테고리 인덱스 별로 보유하고 있는 태스크 가져오기
+
+* 특정 번호의 카테고리가 보유하고 있는 태스크를 가져옵니다. 요청 시에는 URL 'categoryId' 인자에 카테고리 번호를 명시해야 합니다.
+
+### HTTP REQUEST
+
+```http
+GET /api/category/{categoryId}/all HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+- NONE
+
+
+
+### RESPONSE BODY
+
+```json
+{
+    "status": true,
+    "data": {
+        "categoryId": 1,
+        "categoryName": "todo",
+        "taskResponseDtoList": [
+            {
+                "taskId": 1,
+                "title": "가나다라마바사",
+                "content": "테스트 내용입니다.",
+                "userName": "ragdoll",
+                "priority": 1,
+                "categoryId": 1
+            },
+            {
+                "taskId": 2,
+                "title": "가나다라마바사",
+                "content": "테스트 내용입니다.",
+                "userName": "jypthemiracle",
+                "priority": 2,
+                "categoryId": 1
+            }
+        ]
+    }
+}
+```
+
+
+
+## 카테고리 하나 추가하기
+
+* 새로운 카테고리 하나를 추가합니다. 카테고리 제목의 경우 "새로운 카테고리" 로 기본 값이 지정 됩니다.
+* 요청이 정상적으로 이루어졌다는 메시지가 반환됩니다.
+
+### HTTP REQUEST
+
+```http
+POST /api/category/add HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+### REQUEST BODY
+
+- NONE
+
+
+
+### RESPONSE BODY
+
+```json
+{
+    "status": true,
+    "data": {
+        "id": 3,
+        "name": "새로운 카테고리",
+        "task": [],
+        "deleted": false
+    }
+}
+```
+
+### 특이사항 (미해결점 및 개선해야 할 사항)
+
+- RESPONSE BODY에 id, status, data만 반환 하도록 수정이 요구 됨
+
+
+
+## 카테고리 하나 삭제하기
+
+* 특정 카테고리 번호의 카테고리를 삭제합니다. 요청 시에는 'categoryId' 인자에 카테고리 번호를 명시해야 합니다.
+* 카테고리의가 삭제되면, Database에서 제거 되는 것이 아닌 isDeleted 컬럼의 값이 'true'로 변환 됩니다.
+
+```http
+POST /api/category/{categoryId}/delete HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+```json
+{
+	"isDeleted": true
+}
+```
+
+
+
+### RESPONSE BODY
+
+```json
+{
+	"id": 1,							// 요청 성공시 변경 된 Category의 id값이 반환 됩니다.
+  "status": true,
+  "data": null
+}
+```
+
+### 특이사항 (미해결 점 및 개선해야 할 사항)
+
+- 삭제 된 카테고리의 전체 정보를 반환.
+- id, status, data 형식으로 일치 시켜야 함
+
+
+
+## 태스크 하나의 정보 보기
+
+* 특정 카테고리 번호의 카테고리의 정보를 확인합니다. 요청 시에는 URL의 'taskId' 인자에 카테고리 번호를 명시해야 합니다.
+
+### HTTP REQUEST
+
+```http
+GET /api/task/{taskId}/show HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+- NONE
+
+
+
+### RESPONSE BODY
+
+```json
+{
+    "status": true,
+    "data": {
+        "taskId": 1,
+        "title": "test",
+        "content": "test",
+        "userName": "jypthemiracle",
+        "priority": 0,
+        "categoryId": 5
+    }
+}
+```
+
+
+
+
+
+## 태스크 하나 추가하기
+
+### HTTP REQUEST
+
+```http
+POST /api/task/add HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+```json
+{
+    "status": true,
+    "data": 3
+}
+```
+
+### 특이사항 (미해결점 및 개선해야 할 사항)
+
+- id, status, data 형식으로 출력 해야 함
+
+  
+
+### RESPONSE BODY
+
+```json
+{
+  "id": 1,							// 요청이 성공 된 Task의 id값이 반환 됩니다.
+  "status": true,
+  "data": null
+}
+```
+
+
+
+## 태스크 하나 수정하기
+
+* 특정 태스크 번호의 태스크를 수정합니다. 요청 시에는 URL 'taskId' 인자에 카테고리 번호를 명시해야 합니다
+
+  
+
+### HTTP REQUEST
+
+```http
+POST /api/task/{taskId}/edit HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+```json
+{
+	"modifiedTitle": "Modified",					// 수정 요청 할 Task의 title, 값이 존재하지 않을 경우 null
+	"modifiedContent": "Modified."				// 수정 요청 할 Task의 content, 값이 존재하지 않을 경우 null
+}
+```
+
+### 특이사항 (미해결점 및 개선해야 할 사항)
+
+- 반환을 id, status, data 형식으로 수정 필요
+
+
+
+### RESPONSE BODY	
+
+```json
+{
+  "id": 1,							// 요청 성공시 변경 된 Task의 id값이 반환 됩니다.
+  "status": true,
+  "data": null
+}
+```
+
+
+
+## 태스크 하나 삭제하기
+
+* 특정 태스크 번호의 태스크를 삭제합니다. 요청 시에는 'taskId' 인자에 카테고리 번호를 명시해야 합니다.
+
+### HTTP REQUEST
+
+```http
+POST /api/task/{taskId}/delete HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+- NONE
+
+
+
+### RESPONSE BODY
+
+```json
+{
+  "id": 1,							// 요청이 성공 된 Task의 id값이 반환 됩니다.
+  "status": true,
+  "data": null
+}
+```
+
+### 특이사항 (미해결점 및 개선해야 할 사항)
+
+- REQUEST BODY가 존재하지 않음.
+- 카테고리 삭제 요청과 같이 요청 형식을 다음과 같은 형식으로 통일하는 수정이 요구 됨
+
+```json
+{
+	"isDeleted": true
+}
+```
+
+
+
+## 태스크 하나 이동하기
+
+- 특정 태스크 하나를 특정 카테고리 하나로 이동 합니다. URL 'taskId' 인자에 이동 시킬 태스크 번호를 명시해야 합니다. 
+
+### HTTP REQUEST
+
+```http
+POST /api/task/{taskId}/delete HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### REQUEST BODY
+
+```json
+{
+	"priority": 1,			// 이동 할 category에서의 priority 값
+	"categoryTo": 3			// 이동 할 category 번호
+}
+```
+
+
+
+### RESPONSE BODY
+
+```json
+{
+    "status": true,
+    "data": {
+        "id": 1,
+        "title": "test",
+        "content": "test",
+        "priority": 1,
+        "author": null,
+        "categoryTo": 0,
+        "deleted": false
+    }
+}
+```
+
+### 특이사항(미해결점)
+
+- 특정 카테고리로 이동시 해당 카테고리가 존재하지 않을 경우, 예외처리 필요
+
+
+
+## 사용자 활동정보 보기 (In progress)
+
+### HTTP REQUEST
+
+* 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
+* activity는 다음의 아이템이 있습니다.
+  - ADD 추가
+  - REMOVE 삭제
+  - MOVE 이동
+  - UPDATE 수정
+* 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo' 의 정보가 ```null```로 취급됩니다.
+
+```http
+GET /api/member/{userId}/activity HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+
+
+### RESPONSE BODY
+
+```json
+{
+  "status": true,
+  "data": [
+    {
+      "userName": "sigrid",
+      "actionName": "ADD",
+      "categoryFrom": null,
+      "categoryTo": null,
+      "createdTime": "2020-04-05 12:30:32",
+      "taskTitle": "github 공부하기"
+    },
+    {
+      "userName": "sigrid",
+      "actionName": "REMOVE",
+      "categoryFrom": null,
+      "categoryTo": null,
+      "createdTime": "2020-04-06 12:30:32",
+      "taskTitle": "java 공부하기"
+    },
+    {
+      "userName": "sigrid",
+      "actionName": "MOVE",
+      "categoryFrom": 2,
+      "categoryTo": 3,
+      "createdTime": "2020-04-07 12:30:32",
+      "taskTitle": "swift 공부하기"
+    }
+  ]
+}
+```
