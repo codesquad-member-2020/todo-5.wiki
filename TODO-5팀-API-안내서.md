@@ -77,13 +77,15 @@ Authorization: none
             "name": "todo",
             "task": [
                 {
-                    "id": 1,
-                    "title": "test",
-                    "content": "test",
+					"id": 1,
+                    "title": "THIS IS A TEST",
+                    "content": "THIS IS A CONTENT",
                     "priority": 1,
-                    "author": "ragdoll",
-                    "categoryTo": 0,       // Default 값: 0 입니다. (null = 0, 다음 배포시 해당 키는 삭제 예정)
-                    "deleted": true        // Task에 대한 삭제 여부 입니다.
+                    "author": "test",
+                    "categoryTo": 0, // Default 값: 0 (무시해도 되는 값)
+                    "categoryFrom": 0, // Default 값: 0 (무시해도 되는 값)
+                    "categoryNum": 1,
+                    "deleted": false // Task에 대한 삭제 여부 입니다. false인 경우 출력하고, true인 경우 출력하지 않습니다. (soft delete)
                 }
             ],
             "deleted": false
@@ -98,7 +100,7 @@ Authorization: none
                     "content": "테스트 내용",
                     "priority": 1,
                     "author": "jypthemiracle",
-                    "categoryTo": 0,     // Default 값: 0 입니다. (null = 0, 다음 배포시 해당 키는 삭제 예정)
+                    "categoryTo": 0,     // Default 값: 0 입니다.
                     "deleted": true      // Task에 대한 삭제 여부 입니다.
                 },
                 {
@@ -157,22 +159,28 @@ Authorization: none
     "data": {
         "categoryId": 1,
         "categoryName": "todo",
-        "taskResponseDtoList": [
+        "task": [
             {
-                "taskId": 1,
-                "title": "가나다라마바사",
-                "content": "테스트 내용입니다.",
-                "userName": "ragdoll",
+                "id": 1,
+                "title": "THIS IS A TEST",
+                "content": "THIS IS A CONTENT",
                 "priority": 1,
-                "categoryId": 1
+                "author": "test",
+                "categoryFrom": 0,
+                "categoryTo": 0,
+                "categoryNum": 1,
+                "deleted": false
             },
             {
-                "taskId": 2,
-                "title": "가나다라마바사",
-                "content": "테스트 내용입니다.",
-                "userName": "jypthemiracle",
-                "priority": 2,
-                "categoryId": 1
+                "id": 1,
+                "title": "THIS IS A TEST",
+                "content": "THIS IS A CONTENT",
+                "priority": 1,
+                "author": "test",
+                "categoryFrom": 0,
+                "categoryTo": 0,
+                "categoryNum": 1,
+                "deleted": false
             }
         ]
     }
@@ -252,12 +260,6 @@ Authorization: none
 }
 ```
 
-### 특이사항 (미해결 점 및 개선해야 할 사항)
-
-- 삭제 된 카테고리의 전체 정보를 반환.
-- id, status, data 형식으로 일치 시켜야 함
-
-
 
 ## 태스크 하나의 정보 보기
 
@@ -285,12 +287,15 @@ Authorization: none
 {
     "status": true,
     "data": {
-        "taskId": 1,
-        "title": "test",
-        "content": "test",
-        "userName": "jypthemiracle",
-        "priority": 0,
-        "categoryId": 5
+        "id": 1,
+        "title": "THIS IS A TEST",
+        "content": "THIS IS A CONTENT",
+        "priority": 1,
+        "author": "test",
+        "categoryFrom": 0,
+        "categoryTo": 0, // 0값은 기본값으로서, 없다(null)를 사용합니다.
+        "categoryNum": 1,
+        "deleted": false
     }
 }
 ```
@@ -300,6 +305,13 @@ Authorization: none
 
 
 ## 태스크 하나 추가하기
+
+* 주의: task add 요청 시, 서버에 미리 등록해놓은 유저를 author 필드에 넣어서 보내야 합니다.
+```
+"author" = "jypthemiracle"
+또는
+"author" = "test"
+```
 
 ### HTTP REQUEST
 
@@ -315,10 +327,10 @@ Authorization: none
 
 ```
 {
-  "title": "test",
-  "content": "test",
-  "userName": "jypthemiracle",
-  "categoryNum": 1
+	"title": "THIS IS A TEST",
+	"content": "THIS IS A CONTENT",
+	"author": "test", //author에 "test" 또는 "jypthemiracle"
+	"categoryNum": 1
 }
 ```
 
@@ -358,9 +370,14 @@ Authorization: none
 ### REQUEST BODY
 
 ```
+
 {
-	"modifiedTitle": "Modified",	// 수정 요청 할 Task의 title, 값이 존재하지 않을 경우 null
-	"modifiedContent": "Modified."	// 수정 요청 할 Task의 content, 값이 존재하지 않을 경우 null
+  "author": "string", //사용하지 않는 값입니다.
+  "categoryFrom": 0, //사용하지 않는 값입니다.
+  "categoryNum": 0, //사용하지 않는 값입니다.
+  "categoryTo": 0, //사용하지 않는 값입니다.
+  "content": "string", // 수정 요청 할 Task의 content, 값이 존재하지 않을 경우 null
+  "title": "string" // 수정 요청 할 Task의 title, 값이 존재하지 않을 경우 null
 }
 ```
 
@@ -423,7 +440,7 @@ Authorization: none
 
 
 
-## 태스크 하나 이동하기
+## 태스크 하나 이동하기 (현재 불완전하게 구현됨)
 
 - 특정 태스크 하나를 특정 카테고리 하나로 이동 합니다. URL 'taskId' 인자에 이동 시킬 태스크 번호를 명시해야 합니다. 
 
@@ -471,7 +488,7 @@ Authorization: none
 
 
 
-## 사용자 활동정보 보기 (In progress)
+## 사용자 활동정보 보기 (현재 미구현 상태)
 
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
 * activity는 다음의 아이템이 있습니다.
