@@ -317,8 +317,10 @@ Authorization: none
 
 ```
 {
-    "status": true,
-    "data": 3
+  "title": "test",
+  "content": "test",
+  "userName": "jypthemiracle",
+  "categoryNum": 1
 }
 ```
 
@@ -331,10 +333,9 @@ Authorization: none
 ### RESPONSE BODY
 
 ```
-{
-  "id": 1,		// 요청이 성공 된 Task의 id값이 반환 됩니다.
+{		
   "status": true,
-  "data": null
+  "data": 5
 }
 ```
 
