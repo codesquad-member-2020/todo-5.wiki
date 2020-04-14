@@ -455,7 +455,7 @@ Authorization: none
 ### HTTP REQUEST
 
 ```http
-POST /api/task/{taskId}/delete HTTP/1.1
+POST /api/task/{taskId}/move HTTP/1.1
 Host: 13.209.180.92:8080
 Authorization: none
 ```
