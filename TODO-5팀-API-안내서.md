@@ -248,9 +248,8 @@ Authorization: none
 
 ```
 {
-  "id": 1,	// 요청 성공시 변경 된 Category의 id값이 반환 됩니다.
   "status": true,
-  "data": null
+  "data": 1      // 요청 성공시 해당 Task 또는 Category의 id 값이 반환 됩니다.
 }
 ```
 
@@ -335,7 +334,7 @@ Authorization: none
 ```
 {		
   "status": true,
-  "data": 5
+  "data": 1      // 요청 성공시 해당 Task 또는 Category의 id 값이 반환 됩니다.
 }
 ```
 
@@ -376,9 +375,8 @@ Authorization: none
 
 ```
 {
-  "id": 1,		// 요청 성공시 변경 된 Task의 id값이 반환 됩니다.
   "status": true,
-  "data": null
+  "data": 1      // 요청 성공시 해당 Task 또는 Category의 id 값이 반환 됩니다.
 }
 ```
 
@@ -408,9 +406,8 @@ Authorization: none
 
 ```
 {
-  "id": 1,		// 요청이 성공 된 Task의 id값이 반환 됩니다.
   "status": true,
-  "data": null
+  "data": 1      // 요청 성공시 해당 Task 또는 Category의 id 값이 반환 됩니다.
 }
 ```
 
