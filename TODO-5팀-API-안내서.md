@@ -400,7 +400,7 @@ Authorization: none
 ```
 {
   "status": true,
-  "data": 1      // 요청 성공시 해당 Task 또는 Category의 id 값이 반환 됩니다.
+  "data": null      // 정상처리된 경우 null로 표기되며, 별도의 아이디가 표기되지 않습니다.
 }
 ```
 
@@ -431,7 +431,7 @@ Authorization: none
 ```
 {
   "status": true,
-  "data": 1      // 요청 성공시 해당 Task 또는 Category의 id 값이 반환 됩니다.
+  "data": null      // 정상처리된 경우 null로 표기되며, 별도의 아이디가 표기되지 않습니다.
 }
 ```
 
