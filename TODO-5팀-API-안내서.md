@@ -332,6 +332,7 @@ Authorization: none
 
 
 ### REQUEST BODY
+* 다른 edit, delete 등 CRUD 기능과는 달리 add의 기능을 실행할 경우에만 해당 태스크의 아이디가 반환됨에 유의하시기 바랍니다.
 
 ```
 {
