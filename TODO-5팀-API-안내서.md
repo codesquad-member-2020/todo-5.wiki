@@ -449,7 +449,7 @@ Authorization: none
 
 
 
-## 태스크 하나 이동하기 (현재 불완전하게 구현됨)
+## 태스크 하나 이동하기
 
 - 특정 태스크 하나를 특정 카테고리 하나로 이동 합니다. URL 'taskId' 인자에 이동 시킬 태스크 번호를 명시해야 합니다. 
 
@@ -467,8 +467,9 @@ Authorization: none
 
 ```
 {
-	"priority": 1,		// 이동 할 category에서의 priority 값
-	"categoryTo": 3		// 이동 할 category 번호
+	"categoryFrom": 3, //categoryFrom: 현재 {taskId} 의 task가 존재하고 있는 카테고리 번호(id)입니다. 
+	"categoryTo": 1, //categoryTo: 현재 {taskId} 의 task가 이동하고자 하는 카테고리 번호(id)입니다. 
+	"priority": 2 // 현재 {taskId} 의 task가 이동하고자 하는 카테고리 번호(id)에서, 해당 카테고리의 순위(인덱스)를 의미합니다.
 }
 ```
 
@@ -479,23 +480,9 @@ Authorization: none
 ```
 {
     "status": true,
-    "data": {
-        "id": 1,
-        "title": "test",
-        "content": "test",
-        "priority": 1,
-        "author": null,
-        "categoryTo": 0,
-        "deleted": false
-    }
+    "data": null
 }
 ```
-
-### 특이사항(미해결점)
-
-- 특정 카테고리로 이동시 해당 카테고리가 존재하지 않을 경우, 예외처리 필요
-
-
 
 ## 사용자 활동정보 보기 (현재 미구현 상태)
 
