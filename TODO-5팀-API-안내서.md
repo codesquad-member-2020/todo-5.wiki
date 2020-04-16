@@ -487,7 +487,7 @@ Authorization: none
 ## 사용자 활동정보 보기 (현재 배포 준비 중입니다.)
 
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
-* 현재 서버에 한 명의 유저만 등록되어 있는 상태이므로, userId는 1만 유효합니다. 즉, ```api/member/1/activity```만 사용이 가능합니다.
+* 현재 서버에 한 명의 유저만 등록되어 있는 상태이므로, userId는 1만 유효합니다. 즉, ```api/user/1/activity```만 사용이 가능합니다.
 * activity는 다음의 아이템이 있습니다. 정보의 변화 유형을 나타냅니다.
   - ADD 추가
   - REMOVE 삭제
@@ -505,7 +505,7 @@ Authorization: none
 
 ### HTTP REQUEST
 ```http
-GET /api/member/{userId}/activity HTTP/1.1
+GET /api/user/{userId}/activity HTTP/1.1
 Host: 13.209.180.92:8080
 Authorization: none
 ```
