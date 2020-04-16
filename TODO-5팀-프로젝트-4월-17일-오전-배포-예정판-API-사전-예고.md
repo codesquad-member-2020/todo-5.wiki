@@ -124,3 +124,65 @@ UPDATE 수정
     }
 ]
 ```
+
+### 4. userId를 명시하지 않고 전체 유저의 액티비티를 반환하는 URL 추가
+* 액티비티는 모든 유저의 정보를 userId 명시 없이 보여주는 URL을 추가할 예정입니다.
+* 현재 우리 프로젝트는 가짜 유저 1명의 데이터만 보유하고 있으므로 ```jypthemiracle``` 이름의 테스트 유저만 출력됩니다.
+
+### HTTP REQUEST
+```http
+GET /api/user/{userId}/activity HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+### RESPONSE BODY
+```
+[
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "삭제",
+        "categoryFrom": null,
+        "categoryTo": 1, //삭제된 태스크가 원래 존재했던 카테고리 번호를 의미합니다. 소프트 삭제이므로 실제로 삭제되지는 않고 불리언값만 바뀝니다.
+        "createdTime": "2020-04-16 22:16:04",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1, //추가된 태스크가 새로이 존재하게 되는 카테고리 번호를 의미합니다.
+        "createdTime": "2020-04-16 22:15:47",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1,
+        "createdTime": "2020-04-16 22:15:46",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "CATEGORY",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": null,
+        "createdTime": "2020-04-16 22:15:19",
+        "targetTitle": "??? ???? 2"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1, //추가된 태스크가 새로이 존재하게 되는 카테고리 번호를 의미합니다.
+        "createdTime": "2020-04-16 22:15:15",
+        "targetTitle": "test"
+    }
+]
+```
