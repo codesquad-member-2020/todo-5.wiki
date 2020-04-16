@@ -498,7 +498,7 @@ Authorization: none
   - TASK TASK 태스크
 * 사용자는 현재 서버에 한 명만 등록된 다음의 유저만 출력됩니다.
   - ```userName: jypthemiracle```
-* ```userName```이 ```entity```를 ```activity```하게 하였다. 의 형태로 해석하시면 됩니다.
+* ```userName```이 ```entity```를 ```activity```하게 시켰다. 의 형태로 해석하시면 됩니다.
 * 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo'와 'categoryFrom' 의 정보가 ```null```로 취급됩니다.
 * 가장 먼저 일어난 액티비티를 기준으로 최신으로 정렬되며, 시간 포맷은 ```"YYYY-MM-DD hh:mm:ss"``` 입니다.
 
@@ -521,15 +521,15 @@ Authorization: none
         "action": "MOVE",
         "categoryFrom": 1,
         "categoryTo": 2,
-        "createdTime": "2020-04-16 20:23:31",
+        "createdTime": "2020-04-16 20:23:31", // 가장 나중에 일어난 액티비티 순으로 최신으로 출력됩니다.
         "taskTitle": "test"
     },
     {
         "userName": "jypthemiracle",
         "target": "TASK",
         "action": "ADD",
-        "categoryFrom": null,
-        "categoryTo": null,
+        "categoryFrom": null, //태스크 이동 시에만 사용하는 값으로, 기본값은 null입니다.
+        "categoryTo": null, //태스크 이동 시에만 사용하는 값으로, 기본값은 null입니다.
         "createdTime": "2020-04-16 20:23:22",
         "taskTitle": "test"
     },
@@ -540,7 +540,7 @@ Authorization: none
         "categoryFrom": null,
         "categoryTo": null,
         "createdTime": "2020-04-16 20:20:26",
-        "taskTitle": "??? ???? 2"
+        "taskTitle": "새로운 카테고리 2"
     },
     {
         "userName": "jypthemiracle",
