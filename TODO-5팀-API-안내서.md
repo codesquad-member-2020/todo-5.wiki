@@ -500,6 +500,7 @@ Authorization: none
   - ```userName: jypthemiracle```
 * userName이 entity가 activity를 하였다. 의 형태로 해석하시면 됩니다.
 * 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo'와 'categoryFrom' 의 정보가 ```null```로 취급됩니다.
+* 가장 먼저 일어난 액티비티를 기준으로 최신으로 정렬되며, 시간 포맷은 ```"YYYY-MM-DD hh:mm:ss"``` 입니다.
 
 ### HTTP REQUEST
 ```http
@@ -513,33 +514,42 @@ Authorization: none
 ### RESPONSE BODY
 
 ```
-{
-  "status": true,
-  "data": [
+[
     {
-      "userName": "sigrid",
-      "actionName": "ADD",
-      "categoryFrom": null,
-      "categoryTo": null,
-      "createdTime": "2020-04-05 12:30:32",
-      "taskTitle": "github 공부하기"
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "MOVE",
+        "categoryFrom": 1,
+        "categoryTo": 2,
+        "createdTime": "2020-04-16 20:23:31",
+        "taskTitle": "test"
     },
     {
-      "userName": "sigrid",
-      "actionName": "REMOVE",
-      "categoryFrom": null,
-      "categoryTo": null,
-      "createdTime": "2020-04-06 12:30:32",
-      "taskTitle": "java 공부하기"
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "ADD",
+        "categoryFrom": null,
+        "categoryTo": null,
+        "createdTime": "2020-04-16 20:23:22",
+        "taskTitle": "test"
     },
     {
-      "userName": "sigrid",
-      "actionName": "MOVE",
-      "categoryFrom": 2,
-      "categoryTo": 3,
-      "createdTime": "2020-04-07 12:30:32",
-      "taskTitle": "swift 공부하기"
+        "userName": "jypthemiracle",
+        "target": "CATEGORY",
+        "action": "ADD",
+        "categoryFrom": null,
+        "categoryTo": null,
+        "createdTime": "2020-04-16 20:20:26",
+        "taskTitle": "??? ???? 2"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "ADD",
+        "categoryFrom": null,
+        "categoryTo": null,
+        "createdTime": "2020-04-16 20:20:23",
+        "taskTitle": "test"
     }
-  ]
-}
+]
 ```
