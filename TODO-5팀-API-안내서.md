@@ -488,12 +488,12 @@ Authorization: none
 
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
 * 현재 서버에 한 명의 유저만 등록되어 있는 상태이므로, userId는 1만 유효합니다. 즉, ```api/member/1/activity```만 사용이 가능합니다.
-* activity는 다음의 아이템이 있습니다.
+* activity는 다음의 아이템이 있습니다. 정보의 변화 유형을 나타냅니다.
   - ADD 추가
   - REMOVE 삭제
   - MOVE 이동
   - UPDATE 수정
-* entity는 다음의 아이템이 있습니다.
+* target에는 다음의 아이템이 있습니다. 정보의 종류 유형을 나타냅니다.
   - CATEGORY CATEGORY 카테고리
   - TASK TASK 태스크
 * 사용자는 현재 서버에 한 명만 등록된 다음의 유저만 출력됩니다.
