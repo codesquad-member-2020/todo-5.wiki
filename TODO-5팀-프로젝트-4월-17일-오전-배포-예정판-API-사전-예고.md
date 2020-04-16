@@ -131,7 +131,7 @@ UPDATE 수정
 
 ### HTTP REQUEST
 ```http
-GET /api/user/{userId}/activity HTTP/1.1
+GET /api/activity/all HTTP/1.1
 Host: 13.209.180.92:8080
 Authorization: none
 ```
