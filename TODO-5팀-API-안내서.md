@@ -484,7 +484,7 @@ Authorization: none
 }
 ```
 
-## 사용자 활동정보 보기
+## 사용자 활동정보 보기 (현재 배포 준비 중입니다.)
 
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
 * 현재 서버에 한 명의 유저만 등록되어 있는 상태이므로, userId는 1만 유효합니다. 즉, ```api/member/1/activity```만 사용이 가능합니다.
@@ -498,7 +498,7 @@ Authorization: none
   - TASK TASK 태스크
 * 사용자는 현재 서버에 한 명만 등록된 다음의 유저만 출력됩니다.
   - ```userName: jypthemiracle```
-* userName이 entity가 activity를 하였다. 의 형태로 해석하시면 됩니다.
+* ```userName```이 ```entity```를 ```activity```하게 하였다. 의 형태로 해석하시면 됩니다.
 * 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo'와 'categoryFrom' 의 정보가 ```null```로 취급됩니다.
 * 가장 먼저 일어난 액티비티를 기준으로 최신으로 정렬되며, 시간 포맷은 ```"YYYY-MM-DD hh:mm:ss"``` 입니다.
 
