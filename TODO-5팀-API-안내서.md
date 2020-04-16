@@ -495,7 +495,7 @@ Authorization: none
   - REMOVE 삭제
   - MOVE 이동
   - UPDATE 수정
-## 다음 배포판(4월 17일 오전) 에서 action이 한글로 수정될 예정입니다. (추가, 삭제, 수정, 이동)
+##### 다음 배포판(4월 17일 오전) 에서 action이 한글로 수정될 예정입니다. (추가, 삭제, 수정, 이동)
 * target에는 다음의 아이템이 있습니다. 정보의 종류 유형을 나타냅니다.
   - CATEGORY CATEGORY 카테고리
   - TASK TASK 태스크
@@ -516,7 +516,7 @@ Authorization: none
 
 
 ### RESPONSE BODY
-#### 다음 배포판(4월 17일 오전)에서 RESPONSE BODY가 다음과 같이 수정될 예정입니다.
+##### 다음 배포판(4월 17일 오전)에서 RESPONSE BODY가 다음과 같이 수정될 예정입니다.
 * 요청에 따라 태스크에 관한 모든 작업에 대한 액티비티의 경우 ```categoryTo```가 명시될 예정입니다.
 * 이동의 경우 기존과 같이 ```categoryFrom```은 이동하기 전의 카테고리 번호, ```categoryTo```는 이동한 후의 카테고리 번호를 의미합니다.
 * 추가, 삭제, 수정의 경우 ```categoryTo```는 태스크가 현재 소속된 카테고리 번호를 의미합니다.
