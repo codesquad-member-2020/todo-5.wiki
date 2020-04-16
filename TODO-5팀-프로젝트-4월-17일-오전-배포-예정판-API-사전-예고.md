@@ -56,7 +56,7 @@ UPDATE 수정
         "categoryFrom": null,
         "categoryTo": null,
         "createdTime": "2020-04-16 22:15:19",
-        "targetTitle": "??? ???? 2"
+        "targetTitle": "새로운 카테고리 2"
     },
     {
         "userName": "jypthemiracle",
@@ -111,7 +111,7 @@ UPDATE 수정
         "categoryFrom": null,
         "categoryTo": null,
         "createdTime": "2020-04-16 22:15:19",
-        "targetTitle": "??? ???? 2"
+        "targetTitle": "새로운 카테고리 2"
     },
     {
         "userName": "jypthemiracle",
@@ -173,7 +173,7 @@ Authorization: none
         "categoryFrom": null,
         "categoryTo": null,
         "createdTime": "2020-04-16 22:15:19",
-        "targetTitle": "??? ???? 2"
+        "targetTitle": "새로운 카테고리 2"
     },
     {
         "userName": "jypthemiracle",
