@@ -484,15 +484,16 @@ Authorization: none
 }
 ```
 
-## 사용자 활동정보 보기 (현재 미구현 상태)
+## 사용자 활동정보 보기
 
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
+* 현재 서버에 한 명의 유저만 등록되어 있는 상태이므로, userId는 1만 유효합니다. 즉, ```api/member/1/activity```만 사용이 가능합니다.
 * activity는 다음의 아이템이 있습니다.
   - ADD 추가
   - REMOVE 삭제
   - MOVE 이동
   - UPDATE 수정
-* 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo' 의 정보가 ```null```로 취급됩니다.
+* 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo'와 'categoryFrom' 의 정보가 ```null```로 취급됩니다.
 
 ### HTTP REQUEST
 ```http
