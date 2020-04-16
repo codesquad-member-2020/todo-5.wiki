@@ -493,6 +493,12 @@ Authorization: none
   - REMOVE 삭제
   - MOVE 이동
   - UPDATE 수정
+* entity는 다음의 아이템이 있습니다.
+  - CATEGORY CATEGORY 카테고리
+  - TASK TASK 태스크
+* 사용자는 현재 서버에 한 명만 등록된 다음의 유저만 출력됩니다.
+  - ```userName: jypthemiracle```
+* userName이 entity가 activity를 하였다. 의 형태로 해석하시면 됩니다.
 * 이동(MOVE)가 아닌 activity의 경우, 태스크의 컬럼 이동 번호 'categoryTo'와 'categoryFrom' 의 정보가 ```null```로 취급됩니다.
 
 ### HTTP REQUEST
