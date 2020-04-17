@@ -1,5 +1,4 @@
-## 현재 실제 작동하는 테스트 배포 API 입니다.
-## 최신 배포 시간 4/16 21:20 PM
+## 최신 배포 시간 4/17 09:30 PM
 
 ## 문서의 목적
 
@@ -487,18 +486,16 @@ Authorization: none
 
 ## 사용자 활동정보 보기 (현재 배포 준비 중입니다.)
 
-### 현재 배포버전에서는 삭제 태스크가 기록되지 않습니다!! 다음 배포 시 수정본이 배포될 예정입니다. (4월 17일 금요일 새벽 예정)
 * 특정 유저의 활동정보를 보여줍니다. 요청 시에는 URL 'userId' 인자에 유저 번호를 명시해야 합니다.
 * 현재 서버에 한 명의 유저만 등록되어 있는 상태이므로, userId는 1만 유효합니다. 즉, ```api/user/1/activity```만 사용이 가능합니다.
-* activity는 다음의 아이템이 있습니다. 정보의 변화 유형을 나타냅니다.
+* activity는 다음의 아이템이 있습니다. 정보의 변화 유형을 나타냅니다. 필드값은 한글로 표기됩니다.
   - ADD 추가
   - REMOVE 삭제
   - MOVE 이동
   - UPDATE 수정
-##### 다음 배포판(4월 17일 오전) 에서 action이 한글로 수정될 예정입니다. (추가, 삭제, 수정, 이동)
-* target에는 다음의 아이템이 있습니다. 정보의 종류 유형을 나타냅니다.
-  - CATEGORY CATEGORY 카테고리
-  - TASK TASK 태스크
+* target에는 다음의 아이템이 있습니다. 정보의 종류 유형을 나타냅니다. 필드값은 영어로 표기됩니다.
+  - CATEGORY CATEGORY
+  - TASK TASK
 * 사용자는 현재 서버에 한 명만 등록된 다음의 유저만 출력됩니다.
   - ```userName: jypthemiracle```
 * ```userName```이 ```entity```를 ```activity```하게 시켰다. 의 형태로 해석하시면 됩니다.
@@ -516,8 +513,7 @@ Authorization: none
 
 
 ### RESPONSE BODY
-##### 다음 배포판(4월 17일 오전)에서 RESPONSE BODY가 다음과 같이 수정될 예정입니다.
-* 요청에 따라 태스크에 관한 모든 작업에 대한 액티비티의 경우 ```categoryTo```가 명시될 예정입니다.
+* 태스크에 관한 모든 작업에 대한 액티비티의 경우 ```categoryTo```가 명시됩니다.
 * 이동의 경우 기존과 같이 ```categoryFrom```은 이동하기 전의 카테고리 번호, ```categoryTo```는 이동한 후의 카테고리 번호를 의미합니다.
 * 추가, 삭제, 수정의 경우 ```categoryTo```는 태스크가 현재 소속된 카테고리 번호를 의미합니다.
 
@@ -526,37 +522,108 @@ Authorization: none
     {
         "userName": "jypthemiracle",
         "target": "TASK",
-        "action": "MOVE",
-        "categoryFrom": 1,
-        "categoryTo": 2,
-        "createdTime": "2020-04-16 20:23:31", // 가장 나중에 일어난 액티비티 순으로 최신으로 출력됩니다.
+        "action": "삭제",
+        "categoryFrom": null,
+        "categoryTo": 1, //삭제된 태스크가 원래 존재했던 카테고리 번호를 의미합니다. 소프트 삭제이므로 실제로 삭제되지는 않고 불리언값만 바뀝니다.
+        "createdTime": "2020-04-16 22:16:04",
         "targetTitle": "test"
     },
     {
         "userName": "jypthemiracle",
         "target": "TASK",
-        "action": "ADD",
-        "categoryFrom": null, //태스크 이동 시에만 사용하는 값으로, 기본값은 null입니다.
-        "categoryTo": null, //태스크 이동 시에만 사용하는 값으로, 기본값은 null입니다.
-        "createdTime": "2020-04-16 20:23:22",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1, //추가된 태스크가 새로이 존재하게 되는 카테고리 번호를 의미합니다.
+        "createdTime": "2020-04-16 22:15:47",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1,
+        "createdTime": "2020-04-16 22:15:46",
         "targetTitle": "test"
     },
     {
         "userName": "jypthemiracle",
         "target": "CATEGORY",
-        "action": "ADD",
+        "action": "추가",
         "categoryFrom": null,
         "categoryTo": null,
-        "createdTime": "2020-04-16 20:20:26",
+        "createdTime": "2020-04-16 22:15:19",
         "targetTitle": "새로운 카테고리 2"
     },
     {
         "userName": "jypthemiracle",
         "target": "TASK",
-        "action": "ADD",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1, //추가된 태스크가 새로이 존재하게 되는 카테고리 번호를 의미합니다.
+        "createdTime": "2020-04-16 22:15:15",
+        "targetTitle": "test"
+    }
+]
+```
+
+## userId를 명시하지 않고 전체 유저의 액티비티를 반환하는 URL
+* 액티비티는 모든 유저의 정보를 userId 명시 없이 보여주는 URL을 추가할 예정입니다.
+* 현재 우리 프로젝트는 가짜 유저 1명의 데이터만 보유하고 있으므로 ```jypthemiracle``` 이름의 테스트 유저만 출력됩니다.
+
+### HTTP REQUEST
+```http
+GET /api/activity/all HTTP/1.1
+Host: 13.209.180.92:8080
+Authorization: none
+```
+
+### RESPONSE BODY
+```
+[
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "삭제",
+        "categoryFrom": null,
+        "categoryTo": 1, //삭제된 태스크가 원래 존재했던 카테고리 번호를 의미합니다. 소프트 삭제이므로 실제로 삭제되지는 않고 불리언값만 바뀝니다.
+        "createdTime": "2020-04-16 22:16:04",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1, //추가된 태스크가 새로이 존재하게 되는 카테고리 번호를 의미합니다.
+        "createdTime": "2020-04-16 22:15:47",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1,
+        "createdTime": "2020-04-16 22:15:46",
+        "targetTitle": "test"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "CATEGORY",
+        "action": "추가",
         "categoryFrom": null,
         "categoryTo": null,
-        "createdTime": "2020-04-16 20:20:23",
+        "createdTime": "2020-04-16 22:15:19",
+        "targetTitle": "새로운 카테고리 2"
+    },
+    {
+        "userName": "jypthemiracle",
+        "target": "TASK",
+        "action": "추가",
+        "categoryFrom": null,
+        "categoryTo": 1, //추가된 태스크가 새로이 존재하게 되는 카테고리 번호를 의미합니다.
+        "createdTime": "2020-04-16 22:15:15",
         "targetTitle": "test"
     }
 ]
