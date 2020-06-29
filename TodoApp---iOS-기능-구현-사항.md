@@ -8,9 +8,7 @@
 
 
 
-![add](https://user-images.githubusercontent.com/40784518/79633700-9eabd300-81a1-11ea-9cd9-52b91def453c.gif)
-
-
+<img src = "https://user-images.githubusercontent.com/40784518/79633700-9eabd300-81a1-11ea-9cd9-52b91def453c.gif" width = 50% />
 
 
 
